@@ -1,0 +1,20 @@
+# Secrets — NEVER commit
+.env
+.env.local
+*.key
+*.pem
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+_scratch/
+build/
+dist/
+
+# SQLite + local data
+data/*.db
+data/*.db-journal
+versions/

@@ -1,0 +1,30 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: ai-project-generator-backend
+  datasource:
+    url: jdbc:sqlite:./data/ai-project-generator.db
+    driver-class-name: org.sqlite.JDBC
+  flyway:
+    enabled: true
+
+redis:
+  enabled: false
+
+model:
+  base-url: https://cf.api.fan/v1
+  model-name: gpt-5.6-terra
+  api-key-env: OPENAI_API_KEY
+  timeout: 60s
+  max-retries: 2
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  main:
+    web-application-type: none
